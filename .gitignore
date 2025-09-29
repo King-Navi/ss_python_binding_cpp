@@ -1,0 +1,6 @@
+.vscode
+
+unet/
+pybind11/
+build/
+PolypGen2021_*

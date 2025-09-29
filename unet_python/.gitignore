@@ -1,0 +1,13 @@
+#caché
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+
+.venv
+
+src/lib
+
+
+checkpoints
