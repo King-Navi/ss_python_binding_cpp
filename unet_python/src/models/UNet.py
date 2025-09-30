@@ -18,7 +18,7 @@ class UNet(nn.Module):
         self.enc2_pool  = nn.MaxPool2d(2)
 
         self.enc3_conv1 = nn.Conv2d(base_kernels*2, base_kernels*4, 3, padding=1)
-        self.enc2_conv2 = nn.Conv2d(base_kernels*4, base_kernels*4, 3, padding=1)
+        self.enc3_conv2 = nn.Conv2d(base_kernels*4, base_kernels*4, 3, padding=1)
         self.enc2_pool  = nn.MaxPool2d(2)
 
         self.enc4_conv1 = nn.Conv2d(base_kernels*4, base_kernels*8, 3, padding=1)
@@ -58,7 +58,7 @@ class UNet(nn.Module):
         p2 = self.enc2_pool(x2)
         
         x3 = F.relu(self.enc3_conv1(p2))
-        x3 = F.relu(self.enc2_conv2(x3))
+        x3 = F.relu(self.enc3_conv2(x3))
         p3 = self.enc2_pool(x3)
         
         x4 = F.relu(self.enc4_conv1(p3))
@@ -71,13 +71,15 @@ class UNet(nn.Module):
 
         y  = self.up4(b)
         y = torch.cat([y, x4], 1)
-        y = F.relu(self.dec4_conv1(y)); y = F.relu(self.dec4_conv2(y))
+        y = F.relu(self.dec4_conv1(y)); 
+        y = F.relu(self.dec4_conv2(y))
         
         y  = self.up3(y)
         y = torch.cat([y, x3], 1)
-        y = F.relu(self.dec3_conv1(y)); y = F.relu(self.dec3_conv2(y))
+        y = F.relu(self.dec3_conv1(y)); 
+        y = F.relu(self.dec3_conv2(y))
         
-        y  = self.u2(y)
+        y  = self.up2(y)
         y = torch.cat([y, x2], 1)
         y = F.relu(self.dec2_conv1(y))
         y = F.relu(self.dec2_conv2(y))
