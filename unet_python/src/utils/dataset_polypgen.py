@@ -10,7 +10,7 @@ except NameError:
     ROOT = os.getcwd()
 
 DATASET_ROOT = os.path.abspath(
-    "/home/ivan/Downloads/ss_python_cpp/PolypGen2021_MultiCenterData_v3/PolypGen2021_MultiCenterData_v3"
+    "/home/ivan/Documents/UV/SS/PolypGen/PolypGen2021_MultiCenterData_v3/PolypGen2021_MultiCenterData_v3"
 )
 
 IMG_DIR   = os.path.join(DATASET_ROOT, "data_C1", "images_C1")

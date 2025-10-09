@@ -6,7 +6,7 @@ from models.UNet import UNet
 from models.data import IMAGE_SHAPE
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-ckpt_path = os.path.join(ROOT, "..", "checkpoints", "unet_best.pt")
+ckpt_path = os.path.join(ROOT, "..", "checkpoints_3060_12", "unet_best.pt")
 ckpt_path = os.path.abspath(ckpt_path)
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -42,6 +42,7 @@ def predict_mask(model, img_path, threshold=0.5):
     return mask_up
 
 if __name__ == '__main__':
+
     mask = predict_mask(model, "src/tests/100H0050.jpg")
     cv2.imwrite("src/tests/100H0050_pred.png", mask*255) 
     mask = predict_mask(model, "src/tests/100S0001.jpg")
